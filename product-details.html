@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      background: white;
+      margin: auto;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-top: 10px;
+      font-size: 1.8rem;
+    }
+
+    .short-description {
+      font-size: 1.1rem;
+      color: #555;
+      margin: 10px 0 20px;
+    }
+
+    .long-description {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      color: white;
+      background: #ff6f00;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+
+    a.back-link:hover {
+      background: #e65c00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img id="product-image" src="" alt="Product Image">
+    <h1 id="product-name"></h1>
+    <p class="short-description" id="product-description"></p>
+
+    <div class="long-description">
+      <h3>Product Details</h3>
+      <p>
+        This is a demo description for the selected product. Enjoy a high-quality snack experience crafted with fresh ingredients and traditional recipes. 
+        Our snacks are perfect for tea time, parties, or just casual munching. Try them today and taste the difference!
+      </p>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to Products</a>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    const products = JSON.parse(localStorage.getItem('products'));
+
+    if (products && products[productId]) {
+      const product = products[productId];
+      document.getElementById('product-name').innerText = product.name;
+      document.getElementById('product-description').innerText = product.description;
+      document.getElementById('product-image').src = product.image;
+    } else {
+      document.querySelector('.container').innerHTML = '<p>Product not found.</p><a href="index.html">Back</a>';
+    }
+  </script>
+
+</body>
+</html>

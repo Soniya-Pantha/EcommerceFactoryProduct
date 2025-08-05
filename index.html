@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snack Factory - E-commerce</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f8f8f8;
+    }
+
+     /* Header */
+     header {
+      background-color: #ff6f00;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 15px 30px;
+      justify-content: flex-start;
+    }
+
+    .logo {
+      height: 50px;
+      width: 50px;
+      margin-right: 15px;
+    }
+
+    .site-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+   /* Navbar */
+   nav {
+      background-color: #333;
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 20px;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      background-color: #555;
+    }
+
+    .main {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+ /* Main Content */
+ .content {
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-top: 10px;
+    }
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .product p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .product button {
+      background-color: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .product button:hover {
+      background-color: #e65c00;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="images/logo.png" alt="R & R Logo" class="logo" />
+    <div class="site-title">R & R Snacks</div>
+
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="aboutus.html">About Us</a>
+  <a href="#">Contact</a>
+  </nav>
+
+  <div class="main">
+    <h2 class="section-title">Our Products</h2>
+    <div class="product-container" id="product-list">
+      <!-- Products inserted by JS -->
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 R and R Product. All rights reserved.
+  </footer>
+
+  <script>
+    const products = [
+      { name: "Classic Potato Chips", image: "images/food1.png", description: "Crispy and delicious potato chips." },
+      { name: "Kurkure Masala", image: "images/food2.png", description: "Spicy and crunchy kurkure for every mood." },
+      { name: "Roasted Chana", image: "images/food3.png", description: "Healthy and tasty roasted chana snacks." },
+      { name: "Cheese Balls", image: "images/food4.png", description: "Cheesy, crunchy snack balls." },
+      { name: "Salted Peanuts", image: "images/food1.png", description: "Classic salted peanuts, roasted to perfection." },
+      { name: "Namkeen Mixture", image: "images/food2.png", description: "A spicy and savory mixture for your tea time." },
+      { name: "Masala Munch", image: "images/food3.png", description: "Tangy and tasty masala-coated snacks." },
+      { name: "Sweet Soan Papdi", image: "images/food4.png", description: "Light and flaky traditional Indian sweet." },
+      { name: "Mini Samosas", image: "images/food1.png", description: "Bite-sized crispy samosas stuffed with masala." },
+      { name: "Choco Coated Peanuts", image: "images/food2.png", description: "Crunchy peanuts with sweet chocolate coating." },
+      { name: "Banana Chips", image: "images/food3.png", description: "Crispy and salty banana chips." },
+      { name: "Spicy Bhujia", image: "images/food4.png", description: "Extra spicy bhujia for spice lovers." },
+      { name: "Popcorn", image: "images/food1.png", description: "Light and buttery popcorn snacks." },
+      { name: "Chakli", image: "images/food2.png", description: "Traditional Indian spiral snack." },
+      { name: "Makhana", image: "images/food3.png", description: "Healthy roasted fox nuts." },
+      { name: "Peanut Chikki", image: "images/food4.png", description: "Sweet and crunchy peanut brittle." },
+      { name: "Chivda Mix", image: "images/food1.png", description: "Light flattened rice mixture." },
+      { name: "Spicy Sev", image: "images/food2.png", description: "Thin, crunchy and spicy snack." },
+      { name: "Soya Sticks", image: "images/food3.png", description: "High protein, crispy soya sticks." },
+      { name: "Mini Kachori", image: "images/food.png", description: "Small kachoris with spicy fillings." },
+    ];
+
+    const productList = document.getElementById("product-list");
+
+    products.forEach((product, index) => {
+      const productCard = document.createElement("div");
+      productCard.className = "product";
+      productCard.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <button onclick="window.location.href='product-details.html?id=${index}'">View Details</button>
+      `;
+      productList.appendChild(productCard);
+    });
+
+    // Save product data to localStorage to access on detail page
+    localStorage.setItem('products', JSON.stringify(products));
+  </script>
+</body>
+</html>
